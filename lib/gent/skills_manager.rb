@@ -1,5 +1,6 @@
 require 'fileutils'
 require_relative 'file_manager'
+require_relative 'marketplace_skills'
 
 module SkillsManager
     def self.link(agent, path_resolver, global: false)
@@ -76,7 +77,7 @@ module SkillsManager
       false
     end
 
-    def self.sync(agent, path_resolver, global: false)
+    def self.sync(agent, path_resolver, global: false, replace: false, prune: false)
       agent_skill_dirs = path_resolver.agent_skill_dirs
       return false unless agent_skill_dirs.key?(agent)
 
@@ -97,6 +98,8 @@ module SkillsManager
           FileManager.remove_symlink(agent_dir)
           FileManager.create_symlink(central_dir, agent_dir)
         end
+      elsif sync_marketplace(agent, agent_dir, central_dir, path_resolver, replace, prune)
+        return true
       else
         puts "Skills not linked - use 'gent link #{agent}#{global ? ' --global' : ''}' to link first"
         return false
@@ -105,18 +108,30 @@ module SkillsManager
       true
     end
 
-    def self.sync_all(path_resolver, global: false)
+    def self.sync_all(path_resolver, global: false, replace: false, prune: false)
       seed_central(path_resolver)
 
       agent_skill_dirs = path_resolver.agent_skill_dirs
       agent_skill_dirs.keys.each do |agent|
-        sync(agent, path_resolver, global: global)
+        sync(agent, path_resolver, global: global, replace: replace, prune: prune)
       end
 
       true
     end
 
     private
+
+    # Returns true when the agent has marketplace skills configured and its
+    # (real) skills directory was reconciled.
+    def self.sync_marketplace(agent, agent_dir, central_dir, path_resolver, replace, prune)
+      return false unless path_resolver.marketplace_skill_agents.include?(agent)
+
+      paths = path_resolver.marketplace_paths
+      return false if paths.empty? || !Dir.exist?(agent_dir)
+
+      MarketplaceSkills.sync(agent_dir, paths, shared_dir: central_dir, replace: replace, prune: prune)
+      true
+    end
 
     def self.normalize_agent(agent)
       agent.to_s.downcase.gsub(/\s+/, '_')

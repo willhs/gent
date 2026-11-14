@@ -219,7 +219,7 @@ module AgentManager
       true
     end
 
-    def self.sync_all(path_resolver, mcp_configs, global: false)
+    def self.sync_all(path_resolver, mcp_configs, global: false, replace: false, prune: false)
       puts "Syncing agent configs with gent rules..."
       synced_count = 0
       SkillsManager.seed_central(path_resolver)
@@ -252,7 +252,7 @@ module AgentManager
           puts "Not linked - use 'gent link #{agent}' to link first"
         end
 
-        SkillsManager.sync(agent, path_resolver, global: global)
+        SkillsManager.sync(agent, path_resolver, global: global, replace: replace, prune: prune)
       end
 
       puts "\n#{synced_count} agents synced successfully!"

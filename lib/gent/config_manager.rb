@@ -120,6 +120,22 @@ module ConfigManager
         File.expand_path(path)
       end
 
+      # Local marketplace checkouts to discover skills from (global only).
+      # Union of `marketplace_skill_paths` in config.yml and the `paths:` list
+      # in <gent dir>/marketplaces.yaml.
+      def marketplace_paths
+        return [] unless @global
+
+        from_config = Array(@config['marketplace_skill_paths'])
+        user_file = File.join(gent_dir, 'marketplaces.yaml')
+        from_file = Array(ConfigManager.load_yaml_config(user_file)['paths'])
+        (from_config + from_file).map { |p| File.expand_path(p) }.uniq
+      end
+
+      def marketplace_skill_agents
+        Array(@config['marketplace_skill_agents'] || ['codex'])
+      end
+
       def gent_dir
         File.dirname(rules_file)
       end

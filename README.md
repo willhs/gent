@@ -145,6 +145,28 @@ gent_skill_dirs:
 2. **Link**: Agent skill directories are replaced with symlinks to the central skills directory
 3. **Restore**: Original skill directories are restored when unlinking
 
+### Marketplace Skills (Codex)
+`gent sync --global` can also link skills from local plugin-marketplace checkouts
+(`<marketplace>/plugins/*/skills/*/SKILL.md`) into Codex **one symlink per skill**.
+`~/.codex/skills` stays a real directory (never replaced by a directory symlink).
+
+Setup: list your checkouts in `~/.config/gent/marketplaces.yaml`
+(or `marketplace_skill_paths` in `config/config.yml`):
+
+```yaml
+paths:
+  - ~/projects/will-claude-plugin-marketplace
+```
+
+Then run `gent sync --global`. Behaviour:
+- Idempotent: re-running changes nothing; new skills are picked up.
+- Reports conflicts (a local dir/file or different link already has the name, or a shared Gent skill has the same name) and duplicate skill names across plugins (duplicates are skipped).
+- Never touches local Codex directories, dot-entries like `.system`, links that point outside the marketplaces, or shared Gent skills.
+- Opt-in only: `--prune` removes stale links (target inside a marketplace but skill gone); `--replace` relinks a conflicting symlink. Real files/directories are never replaced.
+- Applies to agents in `marketplace_skill_agents` (default `codex`), and only when that agent's skills dir is a real directory.
+
+Run tests with `ruby test/marketplace_skills_test.rb`.
+
 ## MCP Server Formats
 
 **Claude (JSON)**: `~/.claude.json`

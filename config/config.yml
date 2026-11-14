@@ -36,3 +36,10 @@ skill_dirs:
 gent_skill_dirs:
   local: ".gent/skills"
   global: "~/.config/gent/skills"
+
+# Local marketplace checkouts whose plugins/*/skills/*/SKILL.md are linked
+# one-by-one into the agents below on `gent sync --global`. Also read from
+# ~/.config/gent/marketplaces.yaml (`paths:` list).
+marketplace_skill_paths: []
+marketplace_skill_agents:
+  - codex

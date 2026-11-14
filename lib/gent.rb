@@ -34,6 +34,8 @@ class Gent
 
   def parse_args(args)
     @global = args.include?('--global')
+    @replace = args.include?('--replace')
+    @prune = args.include?('--prune')
     args = args.reject { |arg| arg.start_with?('--') }
     
     @command = args[0]
@@ -57,7 +59,7 @@ class Gent
   end
 
   def sync_all_agents
-    AgentManager.sync_all(path_resolver, MCP_CONFIGS, global: @global)
+    AgentManager.sync_all(path_resolver, MCP_CONFIGS, global: @global, replace: @replace, prune: @prune)
   end
 
   def list_agents
@@ -80,6 +82,8 @@ class Gent
 
       Options:
         --global    Use global config (~/.config/gent) instead of local (.gent)
+        --prune     (sync --global) remove stale marketplace skill links
+        --replace   (sync --global) relink marketplace skills whose link points elsewhere
 
       Examples:
         gent init
