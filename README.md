@@ -13,7 +13,7 @@ Gent solves the problem of managing duplicate configuration files across multipl
 - **Multi-format support** - Handles JSON (Claude), TOML (Codex), and Markdown configs
 - **Global and project-level configs** - Support for both system-wide and project-specific rules
 - **Smart linking** - Safely backs up original configs before creating symlinks
-- **Multiple agent support** - Currently supports Claude Code, Codex, Windsurf, and Pi
+- **Multiple agent support** - Currently supports Claude Code, Codex, Windsurf, Pi, and Antigravity
 - **Shared skills directory** - Centralize Claude/Codex/Pi skills into a single source of truth
 - **Modular architecture** - Clean, extensible Ruby modules for easy maintenance
 
@@ -66,6 +66,7 @@ gent link claude
 gent link codex
 gent link windsurf
 gent link pi
+gent link antigravity # alias: agy
 
 # Unlink specific agent (restores originals)
 gent unlink claude
@@ -89,12 +90,14 @@ local_configs:
   codex: "AGENTS.md"
   windsurf: ".windsurfrules"
   pi: "AGENTS.md"
+  antigravity: "AGENTS.md"
 
 global_configs:
   "claude code": "~/.claude/CLAUDE.md"
   codex: "~/.codex/AGENTS.md"
   windsurf: "~/.codeium/windsurf/memories/global_rules.md"
   pi: "~/.pi/agent/AGENTS.md"
+  antigravity: "~/.gemini/config/AGENTS.md"
 
 gent_dirs:
   local: ".gent/rules.md"
@@ -105,6 +108,7 @@ mcp_configs:
   "claude code": "~/.claude.json"
   codex: "~/.codex/config.toml"
   pi: "~/.pi/agent/mcp.json"
+  antigravity: "~/.gemini/config/mcp_config.json"
 
 gent_mcp_dirs:
   local: ".gent/mcp.yaml"

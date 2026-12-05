@@ -9,6 +9,8 @@ module AgentManager
       case agent
       when 'claude'
         'claude code'
+      when 'agy'
+        'antigravity'
       else
         agent
       end

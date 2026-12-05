@@ -3,12 +3,14 @@ local_configs:
   codex: "AGENTS.md"
   windsurf: ".windsurfrules"
   pi: "AGENTS.md"
+  antigravity: "AGENTS.md"
 
 global_configs:
   "claude code": "~/.claude/CLAUDE.md"
   codex: "~/.codex/AGENTS.md"
   windsurf: "~/.codeium/windsurf/memories/global_rules.md"
   pi: "~/.pi/agent/AGENTS.md"
+  antigravity: "~/.gemini/config/AGENTS.md"
 
 gent_dirs:
   local: ".gent/rules.md"
@@ -18,6 +20,7 @@ mcp_configs:
   "claude code": "~/.claude.json"
   codex: "~/.codex/config.toml"
   pi: "~/.pi/agent/mcp.json"
+  antigravity: "~/.gemini/config/mcp_config.json"
 
 gent_mcp_dirs:
   local: ".gent/mcp.yaml"

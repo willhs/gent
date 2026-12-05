@@ -19,10 +19,10 @@ gent.gemspec         # Gem specification
 ```
 
 **Agent paths configured:**
-- Local: claude=`CLAUDE.md`, codex=`AGENTS.md`, windsurf=`.windsurfrules`, pi=`AGENTS.md`
-- Global: claude=`~/.claude/CLAUDE.md`, codex=`~/.codex/AGENTS.md`, windsurf=`~/.codeium/windsurf/memories/global_rules.md`, pi=`~/.pi/agent/AGENTS.md`
-- MCP: claude=`~/.claude.json`, codex=`~/.codex/config.toml`, pi=`~/.pi/agent/mcp.json`
-- Skills (global): claude=`~/.claude/skills`, codex=`~/.codex/skills`, pi=`~/.pi/agent/skills`
+- Local: claude=`CLAUDE.md`, codex=`AGENTS.md`, windsurf=`.windsurfrules`, pi=`AGENTS.md`, antigravity=`AGENTS.md`
+- Global: claude=`~/.claude/CLAUDE.md`, codex=`~/.codex/AGENTS.md`, windsurf=`~/.codeium/windsurf/memories/global_rules.md`, pi=`~/.pi/agent/AGENTS.md`, antigravity=`~/.gemini/config/AGENTS.md`
+- MCP: claude=`~/.claude.json`, codex=`~/.codex/config.toml`, pi=`~/.pi/agent/mcp.json`, antigravity=`~/.gemini/config/mcp_config.json`
+- Skills (global): claude=`~/.claude/skills`, codex=`~/.codex/skills`, pi=`~/.pi/agent/skills` (antigravity discovers `~/.agents/skills` natively, so it is intentionally omitted from `skill_dirs`)
 - Gent storage: local=`.gent/rules.md`, global=`~/.config/gent/rules.md`
 
 **Development workflow:**
