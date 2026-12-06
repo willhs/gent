@@ -174,7 +174,7 @@ Run tests with `ruby test/marketplace_skills_test.rb`.
 
 ### Marketplace Plugins (Antigravity)
 `gent sync --global` (and `gent link antigravity --global`) also projects Claude Code plugins from the same `marketplaces.yaml` checkouts (`<marketplace>/plugins/<name>/.claude-plugin/plugin.json`) into `~/.gemini/config/plugins/<name>/`:
-- Symlinks `skills/`, `references/`, `scripts/`, and `README.md` directly into the marketplace checkout so skill edits apply immediately.
+- Mirrors `skills/`, `references/`, `scripts/`, and `README.md` as real files (Antigravity's plugin loader skips symlinked skill directories/files).
 - Generates `plugin.json` and `mcp_config.json` in Antigravity's schema (expanding `${HOME}`, dropping unsupported keys and passthrough env vars).
 - Converts `agents/*.md` to Antigravity subagent frontmatter and native tool names; omits Claude Code `hooks/`.
 - Marks managed directories with `.gent-managed` so manually installed plugins are untouched; `--prune` removes stale managed plugins.

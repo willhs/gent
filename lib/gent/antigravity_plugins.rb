@@ -6,8 +6,9 @@ require 'yaml'
 # (<marketplace>/plugins/<name>/.claude-plugin/plugin.json) into Antigravity's
 # global plugins directory (~/.gemini/config/plugins/<name>/).
 #
-# - `skills/`, `references/`, `scripts/`, and `README.md` are symlinked so edits
-#   in the marketplace repo take effect immediately with zero duplication.
+# - `skills/`, `references/`, `scripts/`, and `README.md` are mirrored as real
+#   files (Antigravity's plugin loader ignores symlinked skill directories and
+#   files) and refreshed cleanly on every `gent sync --global`.
 # - `plugin.json` and `mcp_config.json` are generated in Antigravity's schema
 #   (expanding ${HOME} and applying per-machine overrides from
 #   ~/.config/gent/antigravity_plugins.yaml).
@@ -28,7 +29,7 @@ module AntigravityPlugins
     command args env cwd url headers disabled variables
   ].freeze
 
-  SYMLINK_ENTRIES = %w[references scripts README.md].freeze
+  MIRROR_ENTRIES = %w[references scripts README.md].freeze
 
   DEFAULT_AGENT_TOOLS = %w[
     read_file edit_file write_file run_command manage_task search_web
@@ -132,8 +133,8 @@ module AntigravityPlugins
     File.write(File.join(dest_dir, MARKER), "#{src_dir}\n")
 
     write_manifest(name, src_dir, dest_dir, disabled: disabled)
-    sync_skills_symlink(src_dir, dest_dir)
-    SYMLINK_ENTRIES.each { |entry| sync_entry_symlink(src_dir, dest_dir, entry) }
+    sync_skills(src_dir, dest_dir)
+    MIRROR_ENTRIES.each { |entry| sync_entry(src_dir, dest_dir, entry) }
     write_mcp_config(src_dir, dest_dir, server_overrides: server_overrides, home: home)
     sync_agents(src_dir, dest_dir)
   end
@@ -146,34 +147,21 @@ module AntigravityPlugins
     File.write(File.join(dest_dir, 'plugin.json'), "#{JSON.pretty_generate(manifest)}\n")
   end
 
-  def self.sync_skills_symlink(src_dir, dest_dir)
+  def self.sync_skills(src_dir, dest_dir)
     src_skills = File.join(src_dir, 'skills')
     dest_skills = File.join(dest_dir, 'skills')
     has_skills = Dir.exist?(src_skills) && !Dir.glob(File.join(src_skills, '*', 'SKILL.md')).empty?
 
-    if has_skills
-      ensure_symlink(src_skills, dest_skills)
-    elsif File.symlink?(dest_skills)
-      File.unlink(dest_skills)
-    end
+    FileUtils.rm_rf(dest_skills) if File.symlink?(dest_skills) || File.exist?(dest_skills)
+    FileUtils.cp_r(src_skills, dest_skills) if has_skills
   end
 
-  def self.sync_entry_symlink(src_dir, dest_dir, entry)
+  def self.sync_entry(src_dir, dest_dir, entry)
     src = File.join(src_dir, entry)
     dest = File.join(dest_dir, entry)
 
-    if File.exist?(src)
-      ensure_symlink(src, dest)
-    elsif File.symlink?(dest)
-      File.unlink(dest)
-    end
-  end
-
-  def self.ensure_symlink(source, dest)
-    return if File.symlink?(dest) && File.readlink(dest) == source
-
     FileUtils.rm_rf(dest) if File.symlink?(dest) || File.exist?(dest)
-    File.symlink(source, dest)
+    FileUtils.cp_r(src, dest) if File.exist?(src)
   end
 
   def self.write_mcp_config(src_dir, dest_dir, server_overrides: {}, home: Dir.home)

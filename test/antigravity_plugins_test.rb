@@ -58,8 +58,8 @@ class AntigravityPluginsTest < Minitest::Test
     AntigravityPlugins.sync(@plugins_dir, [@market], overrides: overrides, prune: prune, home: '/Users/tester', io: StringIO.new)
   end
 
-  def test_projects_plugin_with_symlinked_skills_converted_mcp_and_agents_without_hooks
-    src = make_plugin(
+  def test_projects_plugin_with_copied_skills_converted_mcp_and_agents_without_hooks
+    make_plugin(
       'engineering',
       skills: %w[checkpoint],
       refs: true,
@@ -94,9 +94,10 @@ class AntigravityPluginsTest < Minitest::Test
 
     dest = File.join(@plugins_dir, 'engineering')
     assert File.exist?(File.join(dest, AntigravityPlugins::MARKER))
-    assert File.symlink?(File.join(dest, 'skills'))
-    assert_equal File.join(src, 'skills'), File.readlink(File.join(dest, 'skills'))
-    assert File.symlink?(File.join(dest, 'references'))
+    refute File.symlink?(File.join(dest, 'skills'))
+    assert File.exist?(File.join(dest, 'skills', 'checkpoint', 'SKILL.md'))
+    refute File.symlink?(File.join(dest, 'references'))
+    assert File.exist?(File.join(dest, 'references', 'ref.md'))
     refute File.exist?(File.join(dest, 'hooks.json'))
     refute File.exist?(File.join(dest, 'hooks'))
 
