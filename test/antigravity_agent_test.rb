@@ -38,12 +38,13 @@ class AntigravityAgentTest < Minitest::Test
     FileUtils.remove_entry(@tmp)
   end
 
-  def test_main_config_includes_antigravity_without_skill_dir
+  def test_main_config_includes_antigravity_paths
     cfg = ConfigManager.load_main_config
     assert_equal 'AGENTS.md', cfg['local_configs']['antigravity']
     assert_equal '~/.gemini/config/AGENTS.md', cfg['global_configs']['antigravity']
     assert_equal '~/.gemini/config/mcp_config.json', cfg['mcp_configs']['antigravity']
-    refute cfg['skill_dirs']['global'].key?('antigravity')
+    assert_equal '~/.gemini/config/skills', cfg['skill_dirs']['global']['antigravity']
+    assert_equal '~/.gemini/config/plugins', cfg['antigravity_plugins_dir']
   end
 
   def test_agy_alias_resolves_to_antigravity

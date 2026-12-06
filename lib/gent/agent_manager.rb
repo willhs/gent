@@ -3,6 +3,7 @@ require 'pathname'
 require_relative 'file_manager'
 require_relative 'mcp_manager'
 require_relative 'skills_manager'
+require_relative 'antigravity_plugins'
 
 module AgentManager
     def self.resolve_alias(agent)
@@ -81,6 +82,10 @@ module AgentManager
       end
 
       SkillsManager.link(agent, path_resolver, global: global)
+
+      if global && agent == 'antigravity'
+        AntigravityPlugins.sync_for(path_resolver)
+      end
 
       true
     end
@@ -255,6 +260,10 @@ module AgentManager
         end
 
         SkillsManager.sync(agent, path_resolver, global: global, replace: replace, prune: prune)
+
+        if global && agent == 'antigravity'
+          AntigravityPlugins.sync_for(path_resolver, prune: prune)
+        end
       end
 
       puts "\n#{synced_count} agents synced successfully!"

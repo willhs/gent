@@ -22,7 +22,8 @@ gent.gemspec         # Gem specification
 - Local: claude=`CLAUDE.md`, codex=`AGENTS.md`, windsurf=`.windsurfrules`, pi=`AGENTS.md`, antigravity=`AGENTS.md`
 - Global: claude=`~/.claude/CLAUDE.md`, codex=`~/.codex/AGENTS.md`, windsurf=`~/.codeium/windsurf/memories/global_rules.md`, pi=`~/.pi/agent/AGENTS.md`, antigravity=`~/.gemini/config/AGENTS.md`
 - MCP: claude=`~/.claude.json`, codex=`~/.codex/config.toml`, pi=`~/.pi/agent/mcp.json`, antigravity=`~/.gemini/config/mcp_config.json`
-- Skills (global): claude=`~/.claude/skills`, codex=`~/.codex/skills`, pi=`~/.pi/agent/skills` (antigravity discovers `~/.agents/skills` natively, so it is intentionally omitted from `skill_dirs`)
+- Skills (global): claude=`~/.claude/skills`, codex=`~/.codex/skills`, pi=`~/.pi/agent/skills`, antigravity=`~/.gemini/config/skills`
+- Plugins (global): antigravity=`~/.gemini/config/plugins` (projected from `marketplaces.yaml` via `AntigravityPlugins`, with optional overrides in `~/.config/gent/antigravity_plugins.yaml`)
 - Gent storage: local=`.gent/rules.md`, global=`~/.config/gent/rules.md`
 
 **Development workflow:**

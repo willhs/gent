@@ -35,6 +35,7 @@ skill_dirs:
     "claude code": "~/.claude/skills"
     codex: "~/.codex/skills"
     pi: "~/.pi/agent/skills"
+    antigravity: "~/.gemini/config/skills"
 
 gent_skill_dirs:
   local: ".gent/skills"
@@ -46,3 +47,6 @@ gent_skill_dirs:
 marketplace_skill_paths: []
 marketplace_skill_agents:
   - codex
+
+# Target directory where marketplace plugins are projected for Antigravity.
+antigravity_plugins_dir: "~/.gemini/config/plugins"

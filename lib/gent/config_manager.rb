@@ -136,6 +136,19 @@ module ConfigManager
         Array(@config['marketplace_skill_agents'] || ['codex'])
       end
 
+      def antigravity_plugins_dir
+        return nil unless @global
+
+        path = @config['antigravity_plugins_dir']
+        path ? File.expand_path(path) : nil
+      end
+
+      def antigravity_plugins_config
+        return {} unless @global
+
+        ConfigManager.load_yaml_config(File.join(gent_dir, 'antigravity_plugins.yaml'))
+      end
+
       def gent_dir
         File.dirname(rules_file)
       end
