@@ -102,17 +102,24 @@ module AgentManager
       original_filename = File.basename(path_resolver.agent_configs[agent])
       backup_path = File.join(path_resolver.backup_dir, ConfigManager.agent_key(agent), original_filename)
 
-      # Remove symlink if it exists
-      FileManager.remove_symlink(config_path)
+      # Locally, a real file or someone else's link belongs to the user: leave it
+      # and its backup alone.
+      occupied = File.exist?(config_path) || File.symlink?(config_path)
+      if !global && occupied && !FileManager.links_to?(config_path, path_resolver.rules_file)
+        puts "#{config_path} is not a gent link - leaving it as is"
+      else
+        # Remove symlink if it exists
+        FileManager.remove_symlink(config_path)
 
-      # Restore backup if it exists
-      unless FileManager.restore_file(backup_path, config_path)
-        # No backup, copy the central rules file
-        if File.exist?(path_resolver.rules_file)
-          FileUtils.cp(path_resolver.rules_file, config_path)
-          puts "Copied #{path_resolver.rules_file} to #{config_path}"
-        else
-          puts "No backup found and no central rules file exists"
+        # Restore backup if it exists
+        unless FileManager.restore_file(backup_path, config_path)
+          # No backup, copy the central rules file
+          if File.exist?(path_resolver.rules_file)
+            FileUtils.cp(path_resolver.rules_file, config_path)
+            puts "Copied #{path_resolver.rules_file} to #{config_path}"
+          else
+            puts "No backup found and no central rules file exists"
+          end
         end
       end
 

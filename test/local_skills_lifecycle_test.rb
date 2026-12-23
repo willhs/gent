@@ -134,13 +134,59 @@ class LocalSkillsLifecycleTest < Minitest::Test
     assert_equal 'A', tree['.gent/skills/a/SKILL.md']
   end
 
-  # Data loss: a real AGENTS.md that gent never linked is replaced, unsaved.
-  def test_known_gap_unlink_overwrites_a_real_agents_file
+  def test_unlink_leaves_a_real_agents_file_alone
     write('.gent/rules.md', 'shared rules')
     write('AGENTS.md', 'only copy')
-    gent('unlink', 'codex')
+    out, ok = gent('unlink', 'codex')
+    assert ok
+    assert_includes out, 'not a gent link'
+    assert_equal 'only copy', tree['AGENTS.md']
+  end
+
+  def test_unlink_keeps_the_backup_when_the_agents_file_is_real
+    write('.gent/rules.md', 'shared rules')
+    write('.gent/original_configs/codex/AGENTS.md', 'backup')
+    write('AGENTS.md', 'only copy')
+    assert gent('unlink', 'codex').last
+    assert_equal 'only copy', tree['AGENTS.md']
+    assert_equal 'backup', tree['.gent/original_configs/codex/AGENTS.md']
+  end
+
+  def test_unlink_leaves_foreign_links_and_their_targets_alone
+    write('.gent/rules.md', 'shared rules')
+    write('.gent/original_configs/codex/AGENTS.md', 'backup')
+    write('mine.md', 'mine')
+    link('hop.md', '.gent/rules.md')
+
+    # A link to another file, a dangling link, and a link that only reaches
+    # gent's rules through someone else's link.
+    %w[mine.md nowhere.md hop.md].each do |target|
+      FileUtils.rm_f(path('AGENTS.md'))
+      link('AGENTS.md', target)
+      before = tree
+      assert gent('unlink', 'codex').last
+      assert_equal before, tree.reject { |entry, _| entry.start_with?('.codex') }, target
+    end
+  end
+
+  def test_unlink_restores_the_original_behind_a_gent_link_only_once
+    write('AGENTS.md', 'my rules')
+    assert gent('link', 'codex').last
+    write('.gent/rules.md', 'shared rules')
+    assert gent('unlink', 'codex').last
+    assert_equal 'my rules', tree['AGENTS.md']
+    refute tree.key?('.gent/original_configs/codex/AGENTS.md')
+
+    assert gent('unlink', 'codex').last
+    assert_equal 'my rules', tree['AGENTS.md']
+  end
+
+  def test_unlink_removes_an_absolute_link_to_the_gent_rules
+    write('.gent/rules.md', 'shared rules')
+    link('AGENTS.md', path('.gent/rules.md'))
+    assert gent('unlink', 'codex').last
+    refute File.symlink?(path('AGENTS.md'))
     assert_equal 'shared rules', tree['AGENTS.md']
-    refute_includes tree.values, 'only copy'
   end
 
   def test_known_gap_init_crashes_on_a_dangling_link

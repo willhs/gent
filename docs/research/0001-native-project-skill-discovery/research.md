@@ -98,7 +98,7 @@ All observed under temporary homes. Tests: `test/local_skills_lifecycle_test.rb`
 | `.claude/skills` links elsewhere | `init` leaves it. **`sync` repoints it without a backup** |
 | Any link that dangles | **`init` crashes** with `Errno::EEXIST` |
 | `unlink claude` after `init` | restores the originals, or leaves a copy if there were none |
-| `unlink codex` when `AGENTS.md` is a real file | **overwrites it with `.gent/rules.md`, no backup** |
+| `unlink codex` when `AGENTS.md` is a real file | **overwrote it with `.gent/rules.md`, no backup**. Since fixed: local `unlink` leaves real files and foreign links alone |
 
 `[Supported]` Cause 1 dates from `f700440` (9 Oct 2026), which moved Claude from `CLAUDE.md` to the
 shared `AGENTS.md`. Before it, Codex linked `AGENTS.md` first and so got its skills.
@@ -141,7 +141,7 @@ seeing those skills. Today gent leaves them alone, so merge them or leave the di
 
 Separate follow-ups:
 
-- Stop `unlink` overwriting a real `AGENTS.md`. This loses data, so do it first.
+- ~~Stop `unlink` overwriting a real `AGENTS.md`.~~ Done for local `unlink`; `--global` is unchanged.
 - Handle dangling links in `init`.
 - Rename Glory Lab's four `skill.md` files to `SKILL.md`.
 

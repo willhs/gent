@@ -68,6 +68,12 @@ module FileManager
       puts "Linked #{target} -> #{relative_source}"
     end
 
+    # True when path is a symlink naming target itself. Further links are not
+    # followed.
+    def self.links_to?(path, target)
+      File.symlink?(path) && File.expand_path(File.readlink(path), File.dirname(path)) == target
+    end
+
     def self.remove_symlink(path)
       if File.symlink?(path)
         File.unlink(path)
