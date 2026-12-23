@@ -9,3 +9,4 @@ ts	phase	decision	why	evidence	result
 2026-12-23T11:33:41Z	recommend	one .agents/skills link rather than .codex/skills plus .pi/skills	both runtimes document it and shared links are listed once	matrix.md shared rows	prototype on a scratch copy passed check for all three
 2026-12-23T11:36:07Z	review	ran the Codex parent-workspace turn through app-server	exec refuses outside a git repo; app-server is a supported interface and the folder is trusted in the disposable home	codex_parent_read.rb	adds nothing, both reads; root control the same
 2026-12-23T11:36:07Z	review	flagged a real .agents/skills as a case for the gent fix	the tried change moves it to backup unmerged	scratch copy of the fix run on a temp project	recorded under Recommendation
+2026-12-23T11:36:50Z	review	tested sandbox settings	the task asks for sandbox where applicable	sandbox_modes.rb, repeated with a sandbox=false control	Claude sandbox on adds nothing after a read; Codex unchanged

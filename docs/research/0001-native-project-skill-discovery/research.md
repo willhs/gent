@@ -69,6 +69,10 @@ Until gent is fixed, `create-project` has to make the `.agents/skills` link itse
 
 Notes:
 
+- **Claude's sandbox turns off "after reading a file".** With `sandbox.enabled`, reading a child or
+  repo file added no skills, from the root or a parent workspace. The "adds" cells for Claude above
+  are with the sandbox off. Skills listed at start did not change. Codex gave the same results with
+  `read-only` and `workspace-write`. Rerun with `sandbox_modes.rb` in this folder. `[Direct]`
 - Claude's worktree fallback includes skills that are uncommitted in the primary checkout.
 - `claude --add-dir REPO` from a parent lists the repo's root skills at start (O, D).
 - Codex prints that untrusted folders lose config and hooks "but skills still load".
@@ -147,8 +151,7 @@ Not recommended: also linking `.pi/skills`. It works but adds nothing over `.age
 
 - Linux or any case-sensitive disk. Only macOS was tested.
 - Claude's interactive trust prompt. `claude -p` skips it, so its effect on skills was not seen.
-- Whether sandbox settings change discovery. Codex ran in its default sandbox only. Claude's docs
-  say nested skills do not load on file *edits* with the sandbox on; that was not tested.
+- Codex with `danger-full-access`, and Claude's file *edits* with the sandbox on.
 - How long Codex will keep reading `.codex/skills`. Its docs do not mention it, and I found no
   deprecation notice.
 - Whether models choose to use the skills they can see. The probe uses a mock model.
