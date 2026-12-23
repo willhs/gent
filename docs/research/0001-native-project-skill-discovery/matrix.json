@@ -1,0 +1,645 @@
+{
+  "versions": {
+    "claude": "2.1.357",
+    "codex": "0.177.3",
+    "pi": "0.85.0"
+  },
+  "observations": [
+    {
+      "runtime": "claude",
+      "scenario": "real",
+      "launch": "parent workspace",
+      "listed": {
+        "zz-parent-claude": []
+      },
+      "before": [
+        "zz-parent-claude"
+      ],
+      "after": [
+        "zz-parent-claude",
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "real",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-root-claude"
+      ],
+      "after": [
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "real",
+      "launch": "worktree child",
+      "listed": {
+        "zz-child-claude": [],
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "after": [
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "real",
+      "launch": "primary root",
+      "listed": {
+        "zz-primary-only-claude": [],
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-root-claude",
+        "zz-primary-only-claude"
+      ],
+      "after": [
+        "zz-root-claude",
+        "zz-child-claude",
+        "zz-primary-only-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "real",
+      "launch": "worktree without skill dirs",
+      "listed": {
+        "zz-primary-only-claude": [],
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-root-claude",
+        "zz-primary-only-claude"
+      ],
+      "after": [
+        "zz-root-claude",
+        "zz-primary-only-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "real",
+      "launch": "parent workspace",
+      "listed": {
+        "zz-parent-agents": [
+          "<tmp>/real/workspace/.agents/skills/zz-parent-agents/SKILL.md"
+        ],
+        "zz-parent-codex": [
+          "<tmp>/real/workspace/.codex/skills/zz-parent-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-parent-codex",
+        "zz-parent-agents"
+      ],
+      "after": null,
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "real",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-agents": [
+          "<tmp>/real/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ],
+        "zz-root-codex": [
+          "<tmp>/real/workspace/repo/.codex/skills/zz-root-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "after": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "real",
+      "launch": "worktree child",
+      "listed": {
+        "zz-child-agents": [
+          "<tmp>/real/workspace/repo/child/.agents/skills/zz-child-agents/SKILL.md"
+        ],
+        "zz-child-codex": [
+          "<tmp>/real/workspace/repo/child/.codex/skills/zz-child-codex/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/real/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ],
+        "zz-root-codex": [
+          "<tmp>/real/workspace/repo/.codex/skills/zz-root-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-codex",
+        "zz-root-agents",
+        "zz-child-codex",
+        "zz-child-agents"
+      ],
+      "after": [
+        "zz-root-codex",
+        "zz-root-agents",
+        "zz-child-codex",
+        "zz-child-agents"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "real",
+      "launch": "primary root",
+      "listed": {
+        "zz-primary-only-agents": [
+          "<tmp>/real/projects/repo/.agents/skills/zz-primary-only-agents/SKILL.md"
+        ],
+        "zz-primary-only-codex": [
+          "<tmp>/real/projects/repo/.codex/skills/zz-primary-only-codex/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/real/projects/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ],
+        "zz-root-codex": [
+          "<tmp>/real/projects/repo/.codex/skills/zz-root-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-codex",
+        "zz-root-agents",
+        "zz-primary-only-codex",
+        "zz-primary-only-agents"
+      ],
+      "after": [
+        "zz-root-codex",
+        "zz-root-agents",
+        "zz-primary-only-codex",
+        "zz-primary-only-agents"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "real",
+      "launch": "worktree without skill dirs",
+      "listed": {},
+      "before": [],
+      "after": [],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "real",
+      "launch": "parent workspace",
+      "listed": {
+        "zz-parent-pi": [
+          "<tmp>/real/workspace/.pi/skills/zz-parent-pi/SKILL.md"
+        ],
+        "zz-parent-agents": [
+          "<tmp>/real/workspace/.agents/skills/zz-parent-agents/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-parent-agents",
+        "zz-parent-pi"
+      ],
+      "after": [
+        "zz-parent-agents",
+        "zz-parent-pi"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "real",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-pi": [
+          "<tmp>/real/workspace/repo/.pi/skills/zz-root-pi/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/real/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-agents",
+        "zz-root-pi"
+      ],
+      "after": [
+        "zz-root-agents",
+        "zz-root-pi"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "real",
+      "launch": "worktree child",
+      "listed": {
+        "zz-child-pi": [
+          "<tmp>/real/workspace/repo/child/.pi/skills/zz-child-pi/SKILL.md"
+        ],
+        "zz-child-agents": [
+          "<tmp>/real/workspace/repo/child/.agents/skills/zz-child-agents/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/real/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-agents",
+        "zz-child-agents",
+        "zz-child-pi"
+      ],
+      "after": [
+        "zz-root-agents",
+        "zz-child-agents",
+        "zz-child-pi"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "real",
+      "launch": "primary root",
+      "listed": {
+        "zz-primary-only-pi": [
+          "<tmp>/real/projects/repo/.pi/skills/zz-primary-only-pi/SKILL.md"
+        ],
+        "zz-root-pi": [
+          "<tmp>/real/projects/repo/.pi/skills/zz-root-pi/SKILL.md"
+        ],
+        "zz-primary-only-agents": [
+          "<tmp>/real/projects/repo/.agents/skills/zz-primary-only-agents/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/real/projects/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-agents",
+        "zz-root-pi",
+        "zz-primary-only-agents",
+        "zz-primary-only-pi"
+      ],
+      "after": [
+        "zz-root-agents",
+        "zz-root-pi",
+        "zz-primary-only-agents",
+        "zz-primary-only-pi"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "real",
+      "launch": "worktree without skill dirs",
+      "listed": {},
+      "before": [],
+      "after": [],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "real, reads repo/top.txt",
+      "launch": "parent workspace",
+      "listed": {
+        "zz-parent-claude": []
+      },
+      "before": [
+        "zz-parent-claude"
+      ],
+      "after": [
+        "zz-parent-claude",
+        "zz-root-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "real, --add-dir repo",
+      "launch": "parent workspace",
+      "listed": {
+        "zz-parent-claude": [],
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-parent-claude",
+        "zz-root-claude"
+      ],
+      "after": [
+        "zz-parent-claude",
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "real, untrusted",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-agents": [
+          "<tmp>/real/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ],
+        "zz-root-codex": [
+          "<tmp>/real/workspace/repo/.codex/skills/zz-root-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "after": null,
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "real, untrusted",
+      "launch": "worktree root",
+      "listed": {},
+      "before": [],
+      "after": [],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "dir-link",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-root-claude"
+      ],
+      "after": [
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "dir-link",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-agents": [
+          "<tmp>/dir-link/workspace/repo/.store/agents/zz-root-agents/SKILL.md"
+        ],
+        "zz-root-codex": [
+          "<tmp>/dir-link/workspace/repo/.store/codex/zz-root-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "after": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "dir-link",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-pi": [
+          "<tmp>/dir-link/workspace/repo/.pi/skills/zz-root-pi/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/dir-link/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-agents",
+        "zz-root-pi"
+      ],
+      "after": [
+        "zz-root-agents",
+        "zz-root-pi"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "skill-link",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-claude": []
+      },
+      "before": [
+        "zz-root-claude"
+      ],
+      "after": [
+        "zz-root-claude",
+        "zz-child-claude"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "skill-link",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-agents": [
+          "<tmp>/skill-link/workspace/repo/.store/agents/zz-root-agents/SKILL.md"
+        ],
+        "zz-root-codex": [
+          "<tmp>/skill-link/workspace/repo/.store/codex/zz-root-codex/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "after": [
+        "zz-root-codex",
+        "zz-root-agents"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "skill-link",
+      "launch": "worktree root",
+      "listed": {
+        "zz-root-pi": [
+          "<tmp>/skill-link/workspace/repo/.pi/skills/zz-root-pi/SKILL.md"
+        ],
+        "zz-root-agents": [
+          "<tmp>/skill-link/workspace/repo/.agents/skills/zz-root-agents/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-root-agents",
+        "zz-root-pi"
+      ],
+      "after": [
+        "zz-root-agents",
+        "zz-root-pi"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "shared: .claude+.codex",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": []
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "shared: .claude+.codex",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": [
+          "<tmp>/shared-0/.gent/skills/zz-shared/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "shared: .claude+.codex",
+      "launch": "repo root",
+      "listed": {},
+      "before": [],
+      "after": [],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "shared: .claude+.agents",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": []
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "shared: .claude+.agents",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": [
+          "<tmp>/shared-1/.gent/skills/zz-shared/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "shared: .claude+.agents",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": [
+          "<tmp>/shared-1/.agents/skills/zz-shared/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "claude",
+      "scenario": "shared: all four",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": []
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "codex",
+      "scenario": "shared: all four",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": [
+          "<tmp>/shared-2/.gent/skills/zz-shared/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    },
+    {
+      "runtime": "pi",
+      "scenario": "shared: all four",
+      "launch": "repo root",
+      "listed": {
+        "zz-shared": [
+          "<tmp>/shared-2/.pi/skills/zz-shared/SKILL.md"
+        ]
+      },
+      "before": [
+        "zz-shared"
+      ],
+      "after": [
+        "zz-shared"
+      ],
+      "error": null
+    }
+  ]
+}

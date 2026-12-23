@@ -150,6 +150,15 @@ gent_skill_dirs:
 2. **Link**: Agent skill directories are replaced with symlinks to the central skills directory
 3. **Restore**: Original skill directories are restored when unlinking
 
+**Known gap:** a fresh local `gent init` links project skills for Claude Code only. For Codex and Pi,
+also commit a `.agents/skills -> ../.gent/skills` link. Check any project with:
+
+```bash
+ruby script/skill_discovery_probe.rb check PROJECT_DIR
+```
+
+See [the path contract and findings](docs/research/0001-native-project-skill-discovery/research.md).
+
 ### Marketplace Skills (Codex)
 `gent sync --global` can also link skills from local plugin-marketplace checkouts
 (`<marketplace>/plugins/*/skills/*/SKILL.md`) into Codex **one symlink per skill**.

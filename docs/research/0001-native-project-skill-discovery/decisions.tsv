@@ -1,0 +1,9 @@
+ts	phase	decision	why	evidence	result
+2026-12-23T11:33:41Z	frame	treated as an investigation; gent itself is not changed	the deliverable is findings, a probe and tests; the playbook files fixes as tasks	research.md Recommendation	fix left as a follow-up
+2026-12-23T11:33:41Z	method	used disposable homes and a mock model on 127.0.0.1	shows the real prompt before and after a file read without login or credits	script/skill_discovery_probe.rb	34 launches in about 11s
+2026-12-23T11:33:41Z	method	hid untracked markers from git status in the fixture	Claude puts git status in its prompt, so marker names looked discovered when they were not	Fixture#finish_repo	false positives gone
+2026-12-23T11:33:41Z	method	left Codex parent-workspace after-read as unknown	codex exec refuses outside a git repo and overriding that would sidestep its check	matrix.md codex parent workspace row	unknown
+2026-12-23T11:33:41Z	method	probe fails a launch if the note text never reaches the model	otherwise 'nothing added after read' could mean the read never ran	Launcher#observe	all reads confirmed
+2026-12-23T11:33:41Z	glory-lab	ruled out bad YAML and a count limit for 4 skills missing in Codex	one invalid-YAML skill loads, a valid one does not, and 30 inert skills all load	files are named skill.md; test_check_warns_about_names	exact filename SKILL.md required
+2026-12-23T11:33:41Z	probe	check now keeps the skills link instead of copying its target	a test showed cp_r followed the link, so check was not testing the real layout	test_check_copies_only_skill_directories	fixed, results unchanged
+2026-12-23T11:33:41Z	recommend	one .agents/skills link rather than .codex/skills plus .pi/skills	both runtimes document it and shared links are listed once	matrix.md shared rows	prototype on a scratch copy passed check for all three
