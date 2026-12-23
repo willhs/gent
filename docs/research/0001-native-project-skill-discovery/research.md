@@ -57,7 +57,7 @@ Until gent is fixed, `create-project` has to make the `.agents/skills` link itse
 | Started at the repo root | root skills O | root skills O | root skills O |
 | Started in a child directory | child and root O D | child and root O D | child and root from `.agents`; child only from `.pi` O D |
 | Started in a parent workspace | parent's only O | parent's only O | parent's only O |
-| Parent start, after reading a repo file | adds the repo's skills O D | **unknown** | adds nothing O |
+| Parent start, after reading a repo file | adds the repo's skills O D | adds nothing O (0.177.3) | adds nothing O |
 | Root start, after reading a child file | adds the child's O D | adds nothing O | adds nothing O |
 | Skills directory is a symlink | works O | works O | works O |
 | Each skill is a symlink | works O D | works O D | works O |
@@ -72,9 +72,9 @@ Notes:
 - Claude's worktree fallback includes skills that are uncommitted in the primary checkout.
 - `claude --add-dir REPO` from a parent lists the repo's root skills at start (O, D).
 - Codex prints that untrusted folders lose config and hooks "but skills still load".
-- `codex exec` refuses to start outside a git repo. The probe does not override that, which is why
-  one Codex cell is unknown. It is likely "adds nothing": Codex added nothing after a nested read
-  from the root, and its docs describe only a walk up from the start directory. `[Inferred]`
+- `codex exec` refuses to start outside a git repo. The probe does not override that, so
+  `matrix.md` shows that one Codex cell as unknown. It was observed separately through
+  `codex app-server`: `ruby docs/research/0001-native-project-skill-discovery/codex_parent_read.rb`.
 
 Docs read on 2026-12-24: [Claude Code](https://code.claude.com/docs/en/skills),
 [Codex](https://learn.chatgpt.com/docs/build-skills), and the `docs/skills.md` and
@@ -131,6 +131,10 @@ runtimes, and so did rerunning `init` in a project the current gent had set up.
 Decide one thing in that task: with a shared directory, `unlink codex` also removes Pi's link, as
 already happens with `AGENTS.md`.
 
+Handle one case in that task too: in a project that already has a real `.agents/skills`, the tried
+change moves it to `.gent/original_configs/skills/codex` and does not merge it. Codex and Pi stop
+seeing those skills. Today gent leaves them alone, so merge them or leave the directory in place.
+
 Separate follow-ups:
 
 - Stop `unlink` overwriting a real `AGENTS.md`. This loses data, so do it first.
@@ -141,7 +145,6 @@ Not recommended: also linking `.pi/skills`. It works but adds nothing over `.age
 
 ## What we don't know
 
-- Codex started in a parent workspace, after it reads a repo file.
 - Linux or any case-sensitive disk. Only macOS was tested.
 - Claude's interactive trust prompt. `claude -p` skips it, so its effect on skills was not seen.
 - Whether sandbox settings change discovery. Codex ran in its default sandbox only. Claude's docs
